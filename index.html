@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Response Manpower Agency</title>
+<meta name="description" content="Bright Response Manpower Agency - manpower, staffing, recruitment, and workforce solutions.">
+<style>
+:root{
+  --purple:#4b148c;
+  --purple2:#2a0758;
+  --gold:#f5b400;
+  --dark:#151225;
+  --light:#f7f4ff;
+  --white:#ffffff;
+  --gray:#666;
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:#222;line-height:1.6}
+a{text-decoration:none}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(42,7,88,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:4px solid var(--gold);
+}
+.nav{
+  max-width:1200px;margin:auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;color:white;font-weight:800;font-size:20px}
+.brand img{width:56px;height:56px;object-fit:cover;border-radius:12px;border:2px solid var(--gold)}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{color:white;font-weight:700;font-size:14px}
+.menuBtn{display:none;background:var(--gold);border:0;padding:10px 12px;border-radius:8px;font-weight:bold}
+
+.hero{
+  min-height:78vh;
+  display:grid;place-items:center;
+  padding:80px 20px;
+  background:
+    radial-gradient(circle at top right,rgba(245,180,0,.22),transparent 35%),
+    linear-gradient(135deg,var(--purple),var(--purple2));
+  color:white;
+}
+.heroInner{
+  max-width:1200px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:40px;
+}
+.hero h1{font-size:54px;line-height:1.08;margin-bottom:18px}
+.hero p{font-size:20px;color:#efe8ff;max-width:680px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:99px;margin-bottom:18px;color:var(--gold);font-weight:bold}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 20px;border-radius:12px;font-weight:800}
+.btn.gold{background:var(--gold);color:#1d1130}
+.btn.outline{border:2px solid white;color:white}
+.heroCard{
+  background:rgba(255,255,255,.12);
+  padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 20px 60px rgba(0,0,0,.22)
+}
+.heroCard img{width:100%;border-radius:20px;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat{background:white;color:#222;border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:26px;color:var(--purple)}
+
+section{max-width:1200px;margin:auto;padding:70px 20px}
+.sectionHead{text-align:center;margin-bottom:32px}
+.sectionHead h2{font-size:38px;color:var(--purple);margin-bottom:8px}
+.sectionHead p{color:var(--gray);font-size:18px}
+
+.aboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:white;padding:28px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.panel h3{color:var(--purple);margin-bottom:12px}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.service{
+  background:white;border-radius:22px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.08);
+  border-top:5px solid var(--gold);
+  transition:.25s;
+}
+.service:hover{transform:translateY(-7px)}
+.icon{font-size:34px;margin-bottom:12px}.service h3{color:var(--purple);margin-bottom:10px}
+
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:#fff;border-radius:18px;padding:22px;border-left:6px solid var(--purple);box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.step span{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--gold);border-radius:50%;font-weight:900;margin-bottom:10px}
+
+.calculator{background:white;border-radius:22px;padding:28px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.calcGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.calcResult{margin-top:18px;background:#fff7dc;border-left:5px solid var(--gold);padding:16px;border-radius:12px;font-size:18px}
+
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.job{background:white;border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.job small{color:var(--gray)}
+
+.faqItem{background:white;margin-bottom:12px;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.faqQ{padding:16px 18px;font-weight:bold;cursor:pointer;color:var(--purple);display:flex;justify-content:space-between}
+.faqA{display:none;padding:0 18px 16px;color:#444}
+.faqItem.active .faqA{display:block}
+
+.contactWrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contactBox{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;border-radius:22px;padding:30px}
+.contactBox a{color:var(--gold);font-weight:bold}
+form{background:white;border-radius:22px;padding:30px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+form button{background:var(--purple);color:white;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(25px);transition:.65s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+footer{background:var(--dark);color:white;text-align:center;padding:26px;border-top:4px solid var(--gold)}
+
+.floatTop{position:fixed;right:18px;bottom:18px;background:var(--gold);color:#1d1130;border:0;border-radius:50%;width:48px;height:48px;font-weight:bold;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:none}
+.floatTop.show{display:block}
+
+@media(max-width:850px){
+  .heroInner,.aboutGrid,.contactWrap{grid-template-columns:1fr}
+  .hero h1{font-size:38px}
+  .navlinks{display:none;width:100%;flex-direction:column;align-items:flex-start;background:var(--purple2);padding:14px;border-radius:12px}
+  .navlinks.open{display:flex}
+  .menuBtn{display:block}
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#home">
+      <img src="logo.jpg" alt="BRMA Logo">
+      <span>BRMA</span>
+    </a>
+    <button class="menuBtn" onclick="toggleMenu()">Menu</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#jobs">Open Roles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="heroInner">
+      <div>
+        <span class="badge">Professional Manpower & Staffing Solutions</span>
+        <h1>Fast Response. Reliable Workers. Better Workforce Support.</h1>
+        <p>Bright Response Manpower Agency helps businesses source, deploy, and monitor dependable workers for operations, projects, and support roles.</p>
+        <div class="cta">
+          <a class="btn gold" href="#contact">Request Manpower</a>
+          <a class="btn outline" href="#services">View Services</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2010</b><br>Started</div>
+          <div class="stat"><b>4+</b><br>Main Services</div>
+          <div class="stat"><b>Fast</b><br>Coordination</div>
+        </div>
+      </div>
+      <div class="heroCard">
+        <img src="logo.jpg" alt="Bright Response Manpower Agency Logo">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="sectionHead">
+      <h2>About Bright Response</h2>
+      <p>A practical manpower partner for growing businesses.</p>
+    </div>
+    <div class="aboutGrid">
+      <div class="panel">
+        <h3>Who We Are</h3>
+        <p>Bright Response Manpower Agency provides recruitment, workforce deployment, attendance monitoring, and operational staffing support for companies that need reliable manpower.</p>
+      </div>
+      <div class="panel">
+        <h3>Our Commitment</h3>
+        <p>We focus on proper coordination, dependable workers, and responsive client support to help businesses continue their daily operations with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="reveal">
+    <div class="sectionHead">
+      <h2>Our Services</h2>
+      <p>Designed for practical manpower and business support needs.</p>
+    </div>
+    <div class="services">
+      <div class="service"><div class="icon">👷</div><h3>Manpower Supply</h3><p>Deployment of workers for office, field, utility, merchandiser, warehouse, and operational roles.</p></div>
+      <div class="service"><div class="icon">🔎</div><h3>Recruitment Assistance</h3><p>Screening and matching of applicants based on client job requirements.</p></div>
+      <div class="service"><div class="icon">🕒</div><h3>Attendance Monitoring</h3><p>Support for time-in, time-out, worker status, site updates, and basic attendance records.</p></div>
+      <div class="service"><div class="icon">🤝</div><h3>Client Coordination</h3><p>Assistance for concerns, replacement requests, schedule updates, and workforce communication.</p></div>
+    </div>
+  </section>
+
+  <section id="process" class="reveal">
+    <div class="sectionHead">
+      <h2>How It Works</h2>
+      <p>Simple process for manpower requests.</p>
+    </div>
+    <div class="process">
+      <div class="step"><span>1</span><h3>Send Requirement</h3><p>Tell us the position, number of workers, location, schedule, and qualifications.</p></div>
+      <div class="step"><span>2</span><h3>Screen Applicants</h3><p>We shortlist possible workers based on your needs.</p></div>
+      <div class="step"><span>3</span><h3>Deploy & Monitor</h3><p>Workers are deployed and monitored with coordination support.</p></div>
+      <div class="step"><span>4</span><h3>Ongoing Support</h3><p>We assist with updates, attendance, replacement, and concerns.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sectionHead">
+      <h2>Quick Manpower Estimate</h2>
+      <p>Use this simple tool to estimate monthly manpower quantity planning.</p>
+    </div>
+    <div class="calculator">
+      <div class="calcGrid">
+        <input id="workers" type="number" min="1" value="5" placeholder="Number of workers">
+        <input id="days" type="number" min="1" value="26" placeholder="Working days per month">
+        <input id="rate" type="number" min="0" value="645" placeholder="Daily rate estimate">
+      </div>
+      <button class="btn gold" onclick="calculateEstimate()">Calculate Estimate</button>
+      <div class="calcResult" id="calcResult">Estimated total will appear here.</div>
+    </div>
+  </section>
+
+  <section id="jobs" class="reveal">
+    <div class="sectionHead">
+      <h2>Common Roles We Handle</h2>
+      <p>Sample roles for manpower deployment.</p>
+    </div>
+    <div class="jobs">
+      <div class="job"><h3>Warehouse Staff</h3><small>Receiving, sorting, inventory support</small></div>
+      <div class="job"><h3>Merchandiser</h3><small>Retail display, stocks, store coordination</small></div>
+      <div class="job"><h3>Utility / Janitorial</h3><small>Facility support and maintenance</small></div>
+      <div class="job"><h3>Office Support</h3><small>Clerical and administrative assistance</small></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sectionHead">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faqItem"><div class="faqQ" onclick="toggleFaq(this)">Do you provide workers for short-term projects? <span>+</span></div><div class="faqA">Yes, manpower can be arranged depending on project requirements and worker availability.</div></div>
+    <div class="faqItem"><div class="faqQ" onclick="toggleFaq(this)">Can you monitor deployed workers? <span>+</span></div><div class="faqA">Yes, we can support basic attendance monitoring and site coordination.</div></div>
+    <div class="faqItem"><div class="faqQ" onclick="toggleFaq(this)">How do clients request manpower? <span>+</span></div><div class="faqA">Clients may contact us through email or phone and provide their manpower requirements.</div></div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="sectionHead">
+      <h2>Contact Us</h2>
+      <p>Send your manpower requirement today.</p>
+    </div>
+    <div class="contactWrap">
+      <div class="contactBox">
+        <h3>Bright Response Manpower Agency</h3>
+        <p>Email: <a href="mailto:brightmanpower2010@gmail.com">brightmanpower2010@gmail.com</a></p>
+        <p>Phone: <a href="tel:09175790709">09175790709</a></p>
+        <p>Website: brightresponsemanpower.com</p>
+        <br>
+        <p><b>Suggested subdomain for attendance:</b><br>attendance.brightresponsemanpower.com</p>
+      </div>
+      <form onsubmit="sendInquiry(event)">
+        <input id="name" placeholder="Your name / company" required>
+        <input id="email" type="email" placeholder="Your email" required>
+        <input id="phone" placeholder="Phone number">
+        <textarea id="message" rows="5" placeholder="Manpower requirement" required></textarea>
+        <button type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Bright Response Manpower Agency. All Rights Reserved.</p>
+</footer>
+
+<button class="floatTop" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navlinks').classList.toggle('open');
+}
+
+function calculateEstimate(){
+  const workers = Number(document.getElementById('workers').value || 0);
+  const days = Number(document.getElementById('days').value || 0);
+  const rate = Number(document.getElementById('rate').value || 0);
+  const total = workers * days * rate;
+  document.getElementById('calcResult').innerHTML =
+    '<b>Estimated basic monthly manpower cost:</b> ₱' + total.toLocaleString() +
+    '<br><small>This is only a planning estimate. Benefits, overtime, holiday pay, admin fee, and other charges may vary.</small>';
+}
+
+function toggleFaq(el){
+  const item = el.parentElement;
+  item.classList.toggle('active');
+  el.querySelector('span').textContent = item.classList.contains('active') ? '-' : '+';
+}
+
+function sendInquiry(e){
+  e.preventDefault();
+  const name = encodeURIComponent(document.getElementById('name').value);
+  const email = encodeURIComponent(document.getElementById('email').value);
+  const phone = encodeURIComponent(document.getElementById('phone').value);
+  const message = encodeURIComponent(document.getElementById('message').value);
+  const subject = 'Manpower Inquiry from ' + name;
+  const body = 'Name/Company: ' + name + '%0AEmail: ' + email + '%0APhone: ' + phone + '%0A%0ARequirement:%0A' + message;
+  window.location.href = 'mailto:brightmanpower2010@gmail.com?subject=' + subject + '&body=' + body;
+}
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('show'); }
+  });
+},{threshold:.15});
+reveals.forEach(el=>observer.observe(el));
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('topBtn').classList.toggle('show', window.scrollY > 400);
+});
+</script>
+
+</body>
+</html>
